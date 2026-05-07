@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#7C2D4E">
+<title>Teles de Nuri</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@600&display=swap');
+
+:root {
+  --rosa: #7C2D4E;
+  --rosa-light: #FBEAF0;
+  --rosa-mid: #E8A0B8;
+  --verde: #2D6A4F;
+  --verde-light: #D8F3DC;
+  --rojo: #9B2226;
+  --rojo-light: #FFCCD5;
+  --amber: #7B4E12;
+  --amber-light: #FFE8C0;
+  --azul: #1B4F72;
+  --azul-light: #D6EAF8;
+  --gris: #F7F4F0;
+  --gris-mid: #E8E4DF;
+  --gris-dark: #6B6560;
+  --text: #1A1210;
+  --text-mid: #5A524D;
+  --white: #FFFFFF;
+  --border: #EAE6E1;
+  --radius: 14px;
+  --radius-sm: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #E8E3DD;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  width: 100%;
+  max-width: 420px;
+  min-height: 100vh;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* TOPBAR */
+.topbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 18px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky; top: 0; z-index: 100;
+  min-height: 52px;
+}
+.topbar-title { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--rosa); }
+.back-btn {
+  background: none; border: none; color: var(--gris-dark);
+  font-family: 'DM Sans', sans-serif; font-size: 14px;
+  cursor: pointer; display: flex; align-items: center; gap: 4px; padding: 0;
+}
+
+/* CONTENT */
+.content { flex: 1; overflow-y: auto; padding-bottom: 80px; }
+
+/* BOTTOM NAV */
+.bnav {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 420px;
+  background: var(--white); border-top: 1px solid var(--border);
+  display: flex; z-index: 100;
+}
+.bnav-btn {
+  flex: 1; padding: 10px 2px 14px;
+  background: none; border: none;
+  font-family: 'DM Sans', sans-serif; font-size: 10px;
+  color: var(--gris-dark); cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+}
+.bnav-btn.active { color: var(--rosa); }
+.bnav-btn svg { width: 20px; height: 20px; }
+
+/* PAGE SYSTEM */
+.page { display: none; }
+.page.active { display: block; }
+
+/* STATS */
+.stat-row { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; padding: 14px 14px 0; }
+.stat-card { background: var(--gris); border-radius: var(--radius-sm); padding: 12px 14px; }
+.stat-label { font-size: 11px; color: var(--text-mid); margin-bottom: 4px; }
+.stat-val { font-size: 22px; font-weight: 600; }
+.stat-sub { font-size: 10px; color: var(--gris-dark); margin-top: 2px; }
+
+/* BANNERS */
+.banner {
+  margin: 12px 14px 0;
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.banner.amber { background: var(--amber-light); }
+.banner.red { background: var(--rojo-light); }
+.banner-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+.banner.amber .banner-dot { background: var(--amber); }
+.banner.red .banner-dot { background: var(--rojo); }
+.banner-body { flex: 1; }
+.banner-title { font-size: 13px; font-weight: 500; }
+.banner.amber .banner-title { color: var(--amber); }
+.banner.red .banner-title { color: var(--rojo); }
+.banner-sub { font-size: 11px; opacity: .8; margin-top: 2px; }
+.banner.amber .banner-sub { color: var(--amber); }
+.banner.red .banner-sub { color: var(--rojo); }
+.banner-btn {
+  background: var(--rojo); color: white; border: none;
+  border-radius: 8px; font-family: 'DM Sans', sans-serif;
+  font-size: 12px; font-weight: 600; padding: 8px 12px;
+  cursor: pointer; white-space: nowrap; flex-shrink: 0; align-self: center;
+}
+
+/* SECTION HD */
+.section-hd { padding: 16px 14px 8px; font-size: 11px; font-weight: 600; color: var(--gris-dark); text-transform: uppercase; letter-spacing: .06em; }
+
+/* TELA ITEM */
+.tela-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; border-bottom: 1px solid var(--border);
+  cursor: pointer; transition: background .1s;
+}
+.tela-item:active { background: var(--gris); }
+.tela-thumb {
+  width: 52px; height: 52px; border-radius: 10px; flex-shrink: 0;
+  object-fit: cover; display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 600; text-align: center; line-height: 1.2;
+}
+.tela-body { flex: 1; min-width: 0; }
+.tela-name { font-size: 14px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tela-meta { font-size: 11px; color: var(--gris-dark); margin-top: 2px; }
+.tela-right { text-align: right; flex-shrink: 0; }
+.tela-price { font-size: 14px; font-weight: 600; color: var(--text); }
+.tela-margin { font-size: 10px; color: var(--verde); margin-top: 1px; }
+
+/* BADGES */
+.badge { display: inline-block; font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 20px; margin-top: 4px; }
+.b-activa { background: var(--verde-light); color: var(--verde); }
+.b-parada { background: var(--amber-light); color: var(--amber); }
+.b-enviar { background: var(--rojo-light); color: var(--rojo); }
+.b-enviada { background: var(--gris-mid); color: var(--gris-dark); }
+.plat { font-size: 10px; padding: 2px 7px; border-radius: 20px; display: inline-block; }
+.p-vinted { background: var(--azul-light); color: var(--azul); }
+.p-wallapop { background: var(--verde-light); color: var(--verde); }
+.p-whatsapp { background: #D5F5E3; color: #1E8449; }
+
+/* FAB */
+.fab {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin: 14px; padding: 16px; border-radius: var(--radius);
+  background: var(--rosa); color: white;
+  font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 600;
+  border: none; cursor: pointer; width: calc(100% - 28px);
+}
+.fab:active { opacity: .85; }
+.btn-sec {
+  width: 100%; padding: 14px; border-radius: var(--radius);
+  background: transparent; color: var(--gris-dark);
+  font-family: 'DM Sans', sans-serif; font-size: 14px;
+  border: 1.5px solid var(--border); cursor: pointer; margin-top: 8px;
+}
+
+/* FORMS */
+.form-wrap { padding: 16px; }
+.f-label { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; display: block; }
+.f-sub { font-size: 11px; color: var(--gris-dark); margin-bottom: 6px; display: block; }
+.f-input {
+  width: 100%; font-family: 'DM Sans', sans-serif; font-size: 15px;
+  padding: 13px 14px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border); background: var(--gris);
+  color: var(--text); margin-bottom: 14px; outline: none;
+}
+.f-input:focus { border-color: var(--rosa); background: var(--white); }
+.f-select {
+  width: 100%; font-family: 'DM Sans', sans-serif; font-size: 15px;
+  padding: 13px 14px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border); background: var(--gris);
+  color: var(--text); margin-bottom: 14px; outline: none; appearance: none;
+}
+.f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.f-hint { font-size: 11px; color: var(--gris-dark); margin: -10px 0 14px; }
+
+/* TIPO TELA CHIPS */
+.chip-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.chip {
+  padding: 9px 14px; border-radius: 20px;
+  border: 1.5px solid var(--border); background: var(--gris);
+  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+  color: var(--text-mid); cursor: pointer; transition: all .12s;
+}
+.chip.selected { background: var(--rosa-light); border-color: var(--rosa); color: var(--rosa); }
+
+/* FOTO UPLOAD */
+.foto-zone {
+  width: 100%; height: 140px; border-radius: var(--radius);
+  border: 2px dashed var(--border); background: var(--gris);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; cursor: pointer; margin-bottom: 14px; overflow: hidden; position: relative;
+}
+.foto-zone img { width: 100%; height: 100%; object-fit: cover; position: absolute; }
+.foto-zone-label { font-size: 13px; color: var(--gris-dark); text-align: center; z-index: 1; }
+.foto-zone-icon { font-size: 28px; z-index: 1; }
+.foto-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: rgba(0,0,0,.45); color: white;
+  font-size: 12px; padding: 6px; text-align: center; z-index: 2;
+}
+
+/* PLAT SELECTOR */
+.plat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 14px; }
+.plat-opt {
+  padding: 13px 6px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border); background: var(--gris);
+  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+  color: var(--text); cursor: pointer; text-align: center; transition: all .12s;
+}
+.plat-opt.selected { border-color: var(--rosa); background: var(--rosa-light); color: var(--rosa); }
+
+/* STEPS */
+.steps { display: flex; gap: 6px; justify-content: center; margin-bottom: 22px; }
+.step-d { height: 5px; border-radius: 3px; background: var(--gris-mid); width: 20px; transition: all .2s; }
+.step-d.active { background: var(--rosa); width: 32px; }
+
+/* SUCCESS */
+.success-wrap { text-align: center; padding: 32px 24px 24px; }
+.success-icon { width: 64px; height: 64px; border-radius: 50%; background: var(--verde-light); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; }
+.success-title { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--text); margin-bottom: 8px; }
+.success-sub { font-size: 14px; color: var(--gris-dark); line-height: 1.5; }
+
+/* CLIENT */
+.client-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; border-bottom: 1px solid var(--border); cursor: pointer;
+}
+.client-item:active { background: var(--gris); }
+.avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--rosa-light); display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; color: var(--rosa); flex-shrink: 0;
+}
+.client-body { flex: 1; min-width: 0; }
+.client-name { font-size: 14px; font-weight: 500; color: var(--text); }
+.client-meta { font-size: 11px; color: var(--gris-dark); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.client-right { text-align: right; font-size: 11px; color: var(--gris-dark); flex-shrink: 0; }
+
+/* DETALLE CLIENTA */
+.detail-header { padding: 20px 14px 14px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--border); }
+.detail-avatar { width: 56px; height: 56px; border-radius: 50%; background: var(--rosa-light); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: var(--rosa); flex-shrink: 0; }
+.detail-name { font-size: 18px; font-weight: 600; color: var(--text); }
+.detail-sub { font-size: 13px; color: var(--gris-dark); margin-top: 3px; }
+.info-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; border-bottom: 1px solid var(--border); }
+.info-label { font-size: 13px; color: var(--gris-dark); }
+.info-val { font-size: 13px; font-weight: 500; color: var(--text); }
+.notes-area {
+  width: 100%; font-family: 'DM Sans', sans-serif; font-size: 14px;
+  padding: 13px 14px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border); background: var(--gris);
+  color: var(--text); outline: none; resize: none; min-height: 100px;
+  margin-bottom: 10px;
+}
+.notes-area:focus { border-color: var(--rosa); background: var(--white); }
+.save-notes-btn {
+  background: var(--rosa); color: white; border: none;
+  border-radius: var(--radius-sm); font-family: 'DM Sans', sans-serif;
+  font-size: 14px; font-weight: 600; padding: 12px 20px; cursor: pointer;
+}
+
+/* GASTOS */
+.gasto-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.gasto-left { display: flex; align-items: center; gap: 12px; }
+.gasto-icon { width: 38px; height: 38px; border-radius: 50%; background: var(--rojo-light); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.gasto-name { font-size: 13px; font-weight: 500; color: var(--text); }
+.gasto-date { font-size: 11px; color: var(--gris-dark); }
+.gasto-amount { font-size: 15px; font-weight: 600; color: var(--rojo); }
+
+/* STATS */
+.chart-label { font-size: 11px; font-weight: 600; color: var(--gris-dark); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 12px; }
+.month-bars { display: flex; align-items: flex-end; gap: 6px; height: 80px; margin-bottom: 8px; }
+.month-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.month-bar { width: 100%; border-radius: 4px 4px 0 0; background: var(--rosa-mid); min-height: 4px; }
+.month-name { font-size: 9px; color: var(--gris-dark); }
+.month-val { font-size: 9px; color: var(--rosa); font-weight: 600; }
+.bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.bar-name { font-size: 12px; color: var(--text); width: 80px; flex-shrink: 0; }
+.bar-track { flex: 1; height: 10px; background: var(--gris-mid); border-radius: 5px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 5px; }
+.bar-val { font-size: 12px; color: var(--gris-dark); width: 36px; text-align: right; flex-shrink: 0; }
+.stats-block { padding: 16px 14px; border-bottom: 1px solid var(--border); }
+.falla-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.falla-pos { font-size: 11px; color: var(--gris-dark); width: 18px; }
+.falla-name { font-size: 13px; color: var(--text); flex: 1; }
+.falla-count { font-size: 13px; font-weight: 600; color: var(--rosa); }
+
+/* FILTER TAGS */
+.tag-row { display: flex; gap: 6px; padding: 12px 14px 0; flex-wrap: wrap; }
+.tag { padding: 7px 14px; border-radius: 20px; font-size: 12px; border: 1.5px solid var(--border); background: var(--gris); color: var(--text-mid); cursor: pointer; font-family: 'DM Sans', sans-serif; }
+.tag.active { background: var(--rosa-light); border-color: var(--rosa); color: var(--rosa); }
+
+.search-wrap { padding: 12px 14px 4px; }
+.search-input { width: 100%; font-family: 'DM Sans', sans-serif; font-size: 14px; padding: 10px 14px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: var(--gris); color: var(--text); outline: none; }
+.empty-state { text-align: center; padding: 48px 24px; color: var(--gris-dark); font-size: 14px; line-height: 1.6; }
+.hint { font-size: 11px; color: var(--gris-dark); text-align: center; padding: 8px 0 2px; }
+.divider { height: 1px; background: var(--border); }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <button class="back-btn" id="back-btn" onclick="goBack()" style="display:none">← Volver</button>
+    <span class="topbar-title" id="topbar-title">Teles de Nuri</span>
+    <div style="width:60px"></div>
+  </div>
+
+  <div class="content">
+
+    <!-- INICIO -->
+    <div id="page-inicio" class="page active">
+      <div id="inicio-content"></div>
+    </div>
+
+    <!-- TELAS -->
+    <div id="page-telas" class="page">
+      <div class="tag-row">
+        <button class="tag active" onclick="filterTelas('todas',this)">Todas</button>
+        <button class="tag" onclick="filterTelas('activa',this)">Activas</button>
+        <button class="tag" onclick="filterTelas('parada',this)">Paradas</button>
+        <button class="tag" onclick="filterTelas('vendida',this)">Vendidas</button>
+      </div>
+      <div id="telas-list"></div>
+      <button class="fab" onclick="showSubpage('nueva-tela')">+ Añadir tela</button>
+    </div>
+
+    <!-- CLIENTAS -->
+    <div id="page-clientas" class="page">
+      <div class="search-wrap">
+        <input class="search-input" placeholder="Buscar por nombre o falla..." id="search-clientas" oninput="renderClientas()">
+      </div>
+      <div id="clientas-list"></div>
+    </div>
+
+    <!-- GASTOS -->
+    <div id="page-gastos" class="page">
+      <div id="gastos-stats"></div>
+      <div id="gastos-list"></div>
+      <button class="fab" onclick="showSubpage('nuevo-gasto')">+ Apuntar gasto</button>
+    </div>
+
+    <!-- STATS -->
+    <div id="page-stats" class="page">
+      <div id="stats-content"></div>
+    </div>
+
+    <!-- NUEVA TELA -->
+    <div id="page-nueva-tela" class="page">
+      <div class="form-wrap">
+        <div class="steps">
+          <div class="step-d active" id="nt-d1"></div>
+          <div class="step-d" id="nt-d2"></div>
+        </div>
+        <div id="nt-s1">
+          <label class="f-label">Foto de la tela</label>
+          <div class="foto-zone" id="foto-zone" onclick="document.getElementById('foto-input').click()">
+            <div class="foto-zone-icon">📷</div>
+            <div class="foto-zone-label">Toca para añadir foto<br><span style="font-size:11px;opacity:.6">Opcional — si no, se mostrará el color del tipo</span></div>
+          </div>
+          <input type="file" id="foto-input" accept="image/*" style="display:none" onchange="handleFoto(this)">
+
+          <label class="f-label">Tipo de tela</label>
+          <div class="chip-grid" id="tipo-chips">
+            <button class="chip selected" onclick="selTipo(this,'Raso')">Raso</button>
+            <button class="chip" onclick="selTipo(this,'Terciopelo')">Terciopelo</button>
+            <button class="chip" onclick="selTipo(this,'Brocado')">Brocado</button>
+            <button class="chip" onclick="selTipo(this,'Tul')">Tul</button>
+            <button class="chip" onclick="selTipo(this,'Seda')">Seda</button>
+            <button class="chip" onclick="selTipo(this,'Encaje')">Encaje</button>
+            <button class="chip" onclick="selTipo(this,'Organza')">Organza</button>
+            <button class="chip" onclick="selTipo(this,'Damasco')">Damasco</button>
+            <button class="chip" onclick="selTipo(this,'Otro')">Otro</button>
+          </div>
+
+          <label class="f-label">Nombre / descripción</label>
+          <input class="f-input" id="nt-nombre" placeholder="Ej: Raso rosa palo con flores" type="text">
+
+          <label class="f-label">Plataforma</label>
+          <div class="plat-grid" id="nt-plat-grid">
+            <button class="plat-opt selected" onclick="selPlatNT(this,'Vinted')">Vinted</button>
+            <button class="plat-opt" onclick="selPlatNT(this,'Wallapop')">Wallapop</button>
+            <button class="plat-opt" onclick="selPlatNT(this,'WhatsApp')">WhatsApp</button>
+          </div>
+          <button class="fab" style="margin:0;width:100%" onclick="ntNext()">Siguiente →</button>
+        </div>
+
+        <div id="nt-s2" style="display:none">
+          <div class="f-row">
+            <div>
+              <label class="f-label">Precio de venta (€)</label>
+              <input class="f-input" id="nt-pventa" placeholder="55" type="number" oninput="updateMargen()">
+            </div>
+            <div>
+              <label class="f-label">Coste de compra (€)</label>
+              <input class="f-input" id="nt-pcompra" placeholder="30" type="number" oninput="updateMargen()">
+            </div>
+          </div>
+          <p class="f-hint" id="nt-margen">Margen: —</p>
+
+          <label class="f-label">Producto <span style="font-weight:400;color:var(--gris-dark)">(opcional)</span></label>
+          <div class="chip-grid" id="producto-chips">
+            <button class="chip" onclick="selProducto(this,'Metro suelto')">Metro suelto</button>
+            <button class="chip" onclick="selProducto(this,'Falda')">Falda</button>
+            <button class="chip" onclick="selProducto(this,'Corset')">Corset</button>
+            <button class="chip" onclick="selProducto(this,'Cuerpo')">Cuerpo</button>
+            <button class="chip" onclick="selProducto(this,'Conjunto')">Conjunto</button>
+            <button class="chip" onclick="selProducto(this,'Complemento')">Complemento</button>
+          </div>
+
+          <label class="f-label">Metros <span style="font-weight:400;color:var(--gris-dark)">(opcional)</span></label>
+          <input class="f-input" id="nt-metros" placeholder="Ej: 3.5" type="number" step="0.5">
+
+          <label class="f-label">Fecha de publicación</label>
+          <input class="f-input" id="nt-fecha" type="date">
+
+          <button class="fab" style="margin:0;width:100%;margin-top:4px" onclick="saveTela()">Guardar tela ✓</button>
+          <button class="btn-sec" onclick="ntBack()">← Atrás</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- NUEVO GASTO -->
+    <div id="page-nuevo-gasto" class="page">
+      <div class="form-wrap">
+        <label class="f-label">Descripción</label>
+        <input class="f-input" id="ng-desc" placeholder="Ej: Compra tela brocado" type="text">
+        <label class="f-label">Categoría</label>
+        <select class="f-select" id="ng-cat">
+          <option>🧵 Tela</option>
+          <option>📦 Envío</option>
+          <option>💸 Comisión plataforma</option>
+          <option>🛍️ Material embalaje</option>
+          <option>📱 App/Suscripción</option>
+          <option>🚗 Transporte</option>
+          <option>📋 Otro</option>
+        </select>
+        <label class="f-label">Importe (€)</label>
+        <input class="f-input" id="ng-importe" placeholder="0" type="number">
+        <label class="f-label">Fecha</label>
+        <input class="f-input" id="ng-fecha" type="date">
+        <button class="fab" style="margin:0;width:100%;margin-top:4px" onclick="saveGasto()">Guardar gasto ✓</button>
+        <button class="btn-sec" onclick="goBack()">Cancelar</button>
+      </div>
+    </div>
+
+    <!-- FLUJO VENTA -->
+    <div id="page-venta" class="page">
+      <div class="form-wrap">
+        <div class="steps">
+          <div class="step-d active" id="v-d1"></div>
+          <div class="step-d" id="v-d2"></div>
+          <div class="step-d" id="v-d3"></div>
+        </div>
+        <div id="v-s1">
+          <div id="v-tela-preview" style="background:var(--gris);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:18px;display:flex;align-items:center;gap:12px"></div>
+          <label class="f-label">¿De qué plataforma viene la compradora?</label>
+          <div class="plat-grid" id="v-plat-grid">
+            <button class="plat-opt selected" onclick="selPlatV(this,'Vinted')">Vinted</button>
+            <button class="plat-opt" onclick="selPlatV(this,'Wallapop')">Wallapop</button>
+            <button class="plat-opt" onclick="selPlatV(this,'WhatsApp')">WhatsApp</button>
+          </div>
+          <button class="fab" style="margin:0;width:100%" onclick="vStep(2)">Siguiente →</button>
+          <button class="btn-sec" onclick="goBack()">Cancelar</button>
+        </div>
+        <div id="v-s2" style="display:none">
+          <label class="f-label">Nombre de la compradora</label>
+          <input class="f-input" id="v-nombre" placeholder="Nombre" type="text">
+          <label class="f-label">Teléfono</label>
+          <input class="f-input" id="v-tlf" placeholder="6XX XXX XXX" type="tel">
+          <label class="f-label">Localidad</label>
+          <input class="f-input" id="v-localidad" placeholder="Valencia" type="text">
+          <button class="fab" style="margin:0;width:100%" onclick="vStep(3)">Siguiente →</button>
+          <button class="btn-sec" onclick="vStep(1)">← Atrás</button>
+        </div>
+        <div id="v-s3" style="display:none">
+          <label class="f-label">Falla de la compradora</label>
+          <input class="f-input" id="v-falla" placeholder="Nombre de la falla" type="text">
+          <label class="f-label">Precio final acordado (€)</label>
+          <input class="f-input" id="v-precio" placeholder="0" type="number">
+          <button class="fab" style="margin:0;width:100%;margin-top:4px" onclick="saveVenta()">✓ Marcar como vendida</button>
+          <button class="btn-sec" onclick="vStep(2)">← Atrás</button>
+        </div>
+        <div id="v-ok" style="display:none">
+          <div class="success-wrap">
+            <div class="success-icon">✓</div>
+            <div class="success-title">¡Venta registrada!</div>
+            <div class="success-sub" id="v-ok-msg"></div>
+          </div>
+          <button class="fab" style="margin:24px 0 0" onclick="switchTab('telas','Mis telas')">Volver a mis telas</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FICHA CLIENTA -->
+    <div id="page-ficha-clienta" class="page">
+      <div id="ficha-content"></div>
+    </div>
+
+  </div><!-- /content -->
+
+  <div class="bnav" id="bnav">
+    <button class="bnav-btn active" id="tab-inicio" onclick="switchTab('inicio','Teles de Nuri')">
+      <svg viewBox="0 0 20 20" fill="none"><path d="M3 9l7-6 7 6v9H13v-5H7v5H3V9z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Inicio
+    </button>
+    <button class="bnav-btn" id="tab-telas" onclick="switchTab('telas','Mis telas')">
+      <svg viewBox="0 0 20 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 4v12M13 4v12" stroke="currentColor" stroke-width="1.5"/></svg>Telas
+    </button>
+    <button class="bnav-btn" id="tab-clientas" onclick="switchTab('clientas','Clientas')">
+      <svg viewBox="0 0 20 20" fill="none"><circle cx="8" cy="6" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M2 18c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 9v5M17.5 11.5h-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Clientas
+    </button>
+    <button class="bnav-btn" id="tab-gastos" onclick="switchTab('gastos','Gastos')">
+      <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M10 6v8M7.5 8.5h4a1.5 1.5 0 010 3H7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Gastos
+    </button>
+    <button class="bnav-btn" id="tab-stats" onclick="switchTab('stats','Estadísticas')">
+      <svg viewBox="0 0 20 20" fill="none"><path d="M3 15l4-5 4 3 6-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Stats
+    </button>
+  </div>
+
+</div><!-- /app -->
+
+<script>
+// ── STATE ─────────────────────────────────────────────────────────────────────
+var S = { telas:[], clientas:[], gastos:[], currentTela:null, ventaPlat:'Vinted', ntTipo:'Raso', ntPlat:'Vinted', ntProducto:'', ntFoto:'', telaFilter:'todas', activeTab:'inicio', prevPage:'inicio' };
+var TIPO_COLORES = { Raso:'#F4C0D1', Terciopelo:'#9FE1CB', Brocado:'#FAC775', Tul:'#CECBF6', Seda:'#F0997B', Encaje:'#EAE6E1', Organza:'#D5F5E3', Damasco:'#FFD580', Otro:'#D6EAF8' };
+
+function load() {
+  try {
+    S.telas    = JSON.parse(localStorage.getItem('nt_telas')    || '[]');
+    S.clientas = JSON.parse(localStorage.getItem('nt_clientas') || '[]');
+    S.gastos   = JSON.parse(localStorage.getItem('nt_gastos')   || '[]');
+  } catch(e) {}
+  if (!S.telas.length) seed();
+}
+
+function save() {
+  localStorage.setItem('nt_telas',    JSON.stringify(S.telas));
+  localStorage.setItem('nt_clientas', JSON.stringify(S.clientas));
+  localStorage.setItem('nt_gastos',   JSON.stringify(S.gastos));
+}
+
+function seed() {
+  var h = new Date();
+  function ago(n){ var d=new Date(h); d.setDate(d.getDate()-n); return d.toISOString().split('T')[0]; }
+  S.telas = [
+    {id:1,tipo:'Brocado',nombre:'Brocado dorado festero',plataforma:'Vinted',pventa:88,pcompra:50,fecha:ago(42),estado:'activa',producto:'Metro suelto',metros:3,foto:''},
+    {id:2,tipo:'Seda',nombre:'Seda malva pálida',plataforma:'Wallapop',pventa:55,pcompra:28,fecha:ago(8),estado:'activa',producto:'Falda',foto:''},
+    {id:3,tipo:'Raso',nombre:'Raso fallera rosa',plataforma:'Wallapop',pventa:45,pcompra:22,fecha:ago(15),estado:'vendida',compradora:'Ana García',falla:'Falla Campanar',localidad:'Valencia',tlf:'612345678',ventaPlat:'Wallapop',precioFinal:45,fechaVenta:ago(2),enviada:true,foto:''},
+    {id:4,tipo:'Terciopelo',nombre:'Terciopelo verde esmeralda',plataforma:'Vinted',pventa:62,pcompra:35,fecha:ago(22),estado:'vendida',compradora:'Mari Carmen',falla:'Falla Na Jordana',localidad:'Valencia',tlf:'698111222',ventaPlat:'Vinted',precioFinal:62,fechaVenta:ago(5),enviada:false,foto:''},
+    {id:5,tipo:'Tul',nombre:'Tul coral con encaje dorado',plataforma:'Vinted',pventa:34,pcompra:15,fecha:ago(2),estado:'activa',producto:'Complemento',foto:''},
+  ];
+  S.clientas = [
+    {id:1,nombre:'Lola Pertusa',falla:'Falla Russafa',localidad:'Valencia',tlf:'677900100',plataforma:'WhatsApp',compras:3,notas:'Le gusta el raso y los colores vivos. Paga rápido. Talla pequeña.'},
+    {id:2,nombre:'Ana García',falla:'Falla Campanar',localidad:'Valencia',tlf:'612345678',plataforma:'Wallapop',compras:2,notas:''},
+    {id:3,nombre:'Mari Carmen',falla:'Falla Na Jordana',localidad:'Valencia',tlf:'698111222',plataforma:'Vinted',compras:1,notas:''},
+  ];
+  S.gastos = [
+    {id:1,desc:'Compra tela brocado',cat:'🧵 Tela',importe:50,fecha:today()},
+    {id:2,desc:'Envío Correos',cat:'📦 Envío',importe:4,fecha:today()},
+    {id:3,desc:'Comisión Vinted',cat:'💸 Comisión plataforma',importe:5,fecha:today()},
+    {id:4,desc:'Compra tela seda',cat:'🧵 Tela',importe:28,fecha:today()},
+  ];
+  save();
+}
+
+// ── NAV ───────────────────────────────────────────────────────────────────────
+var TABS = ['inicio','telas','clientas','gastos','stats'];
+
+function switchTab(name, title) {
+  TABS.forEach(function(t) {
+    var p = document.getElementById('page-'+t); if(p) p.classList.remove('active');
+    var b = document.getElementById('tab-'+t);  if(b) b.classList.remove('active');
+  });
+  ['nueva-tela','nuevo-gasto','venta','ficha-clienta'].forEach(function(s) {
+    var p = document.getElementById('page-'+s); if(p) p.classList.remove('active');
+  });
+  document.getElementById('page-'+name).classList.add('active');
+  var tb = document.getElementById('tab-'+name); if(tb) tb.classList.add('active');
+  document.getElementById('topbar-title').textContent = title;
+  document.getElementById('back-btn').style.display = 'none';
+  document.getElementById('bnav').style.display = 'flex';
+  S.activeTab = name; S.prevPage = name;
+  renderPage(name);
+}
+
+function showSubpage(name) {
+  S.prevPage = S.activeTab;
+  TABS.forEach(function(t) { var p=document.getElementById('page-'+t); if(p) p.classList.remove('active'); });
+  ['nueva-tela','nuevo-gasto','venta','ficha-clienta'].forEach(function(s) {
+    var p=document.getElementById('page-'+s); if(p) p.classList.remove('active');
+  });
+  document.getElementById('page-'+name).classList.add('active');
+  document.getElementById('bnav').style.display = 'none';
+  document.getElementById('back-btn').style.display = 'flex';
+  var titles = {'nueva-tela':'Añadir tela','nuevo-gasto':'Apuntar gasto','venta':'Registrar venta','ficha-clienta':'Detalle clienta'};
+  document.getElementById('topbar-title').textContent = titles[name]||name;
+  if(name==='nueva-tela') initNuevaTela();
+  if(name==='nuevo-gasto') initNuevoGasto();
+}
+
+function goBack() {
+  var titles = {inicio:'Teles de Nuri',telas:'Mis telas',clientas:'Clientas',gastos:'Gastos',stats:'Estadísticas'};
+  switchTab(S.prevPage, titles[S.prevPage]||'Teles de Nuri');
+}
+
+function renderPage(n) {
+  if(n==='inicio')   renderInicio();
+  if(n==='telas')    renderTelas();
+  if(n==='clientas') renderClientas();
+  if(n==='gastos')   renderGastos();
+  if(n==='stats')    renderStats();
+}
+
+// ── HELPERS ───────────────────────────────────────────────────────────────────
+function euro(n) { return (parseFloat(n)||0).toFixed(0)+'€'; }
+function today() { return new Date().toISOString().split('T')[0]; }
+function daysBetween(a,b) { return Math.floor((new Date(a)-new Date(b))/(864e5)); }
+function initials(n) { return (n||'?').split(' ').map(function(w){return w[0];}).join('').toUpperCase().slice(0,2); }
+function fmtDate(d) { if(!d) return ''; var p=d.split('-'); return p[2]+'/'+p[1]+'/'+p[0].slice(2); }
+
+function getKPIs() {
+  var mes=new Date().getMonth(), año=new Date().getFullYear();
+  var vendidas=S.telas.filter(function(t){return t.estado==='vendida';});
+  var ingMes=vendidas.filter(function(t){ if(!t.fechaVenta)return false; var d=new Date(t.fechaVenta); return d.getMonth()===mes&&d.getFullYear()===año; }).reduce(function(s,t){return s+(parseFloat(t.precioFinal)||0);},0);
+  var gastMes=S.gastos.filter(function(g){ if(!g.fecha)return false; var d=new Date(g.fecha); return d.getMonth()===mes&&d.getFullYear()===año; }).reduce(function(s,g){return s+(parseFloat(g.importe)||0);},0);
+  var activas=S.telas.filter(function(t){return t.estado==='activa';});
+  var paradas=activas.filter(function(t){return t.fecha&&daysBetween(today(),t.fecha)>=30;});
+  var pendEnvio=vendidas.filter(function(t){return !t.enviada;});
+  var stock=activas.reduce(function(s,t){return s+(parseFloat(t.pcompra)||0);},0);
+  return {ingMes:ingMes,gastMes:gastMes,beneficio:ingMes-gastMes,paradas:paradas,pendEnvio:pendEnvio,stock:stock,vendidas:vendidas,activas:activas};
+}
+
+// ── INICIO ────────────────────────────────────────────────────────────────────
+function renderInicio() {
+  var k=getKPIs(); var html='';
+  if(k.pendEnvio.length) html+='<div class="banner red"><div class="banner-dot"></div><div class="banner-body"><div class="banner-title">📦 '+k.pendEnvio.length+' tela'+(k.pendEnvio.length>1?'s':'')+' pendiente'+(k.pendEnvio.length>1?'s':'')+' de enviar</div><div class="banner-sub">'+k.pendEnvio.map(function(t){return t.nombre;}).join(', ')+'</div></div><button class="banner-btn" onclick="switchTab(\'telas\',\'Mis telas\')">Ver</button></div>';
+  if(k.paradas.length) html+='<div class="banner amber"><div class="banner-dot"></div><div class="banner-body"><div class="banner-title">⏱ '+k.paradas.length+' tela'+(k.paradas.length>1?'s':'')+' parada'+(k.paradas.length>1?'s':'')+' más de 30 días</div><div class="banner-sub">'+k.paradas.map(function(t){return t.nombre;}).join(', ')+'</div></div></div>';
+  html+='<div class="stat-row">';
+  html+='<div class="stat-card"><div class="stat-label">Ingresos este mes</div><div class="stat-val" style="color:var(--verde)">'+euro(k.ingMes)+'</div></div>';
+  html+='<div class="stat-card"><div class="stat-label">Gastos este mes</div><div class="stat-val" style="color:var(--rojo)">'+euro(k.gastMes)+'</div></div>';
+  html+='<div class="stat-card"><div class="stat-label">Beneficio neto</div><div class="stat-val" style="color:var(--azul)">'+euro(k.beneficio)+'</div></div>';
+  html+='<div class="stat-card"><div class="stat-label">Stock inmovilizado</div><div class="stat-val" style="color:var(--amber)">'+euro(k.stock)+'</div><div class="stat-sub">en telas sin vender</div></div>';
+  html+='</div>';
+  var ults=S.telas.filter(function(t){return t.estado==='vendida';}).slice(-3).reverse();
+  if(ults.length){ html+='<div class="section-hd">Últimas ventas</div>'; ults.forEach(function(t){html+=telaHTML(t,false);}); }
+  var acts=S.telas.filter(function(t){return t.estado==='activa';}).slice(0,3);
+  if(acts.length){ html+='<div class="section-hd">Telas activas</div>'; acts.forEach(function(t){html+=telaHTML(t,false);}); }
+  document.getElementById('inicio-content').innerHTML=html;
+}
+
+// ── TELAS ─────────────────────────────────────────────────────────────────────
+function thumbHTML(t) {
+  if(t.foto) return '<img src="'+t.foto+'" style="width:52px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0">';
+  var color=TIPO_COLORES[t.tipo]||'#EAE6E1';
+  return '<div class="tela-thumb" style="background:'+color+';color:var(--text-mid)">'+t.tipo+'</div>';
+}
+
+function telaHTML(t, clickable) {
+  clickable = clickable===undefined ? true : clickable;
+  var dias = t.fecha ? daysBetween(today(),t.fecha) : 0;
+  var margen = (t.pventa&&t.pcompra) ? parseFloat(t.pventa)-parseFloat(t.pcompra) : null;
+  var platClass = t.plataforma==='Vinted'?'p-vinted':t.plataforma==='Wallapop'?'p-wallapop':'p-whatsapp';
+  var bClass='b-activa', bText='activa';
+  if(t.estado==='activa'&&dias>=30){ bClass='b-parada'; bText='parada '+dias+'d'; }
+  if(t.estado==='vendida'&&!t.enviada){ bClass='b-enviar'; bText='⚠ enviar'; }
+  if(t.estado==='vendida'&&t.enviada){ bClass='b-enviada'; bText='enviada ✓'; }
+  var sub = t.estado==='vendida'
+    ? (t.compradora||'')+(t.falla?' · '+t.falla:'')
+    : dias+'d · '+(t.producto?t.producto+' · ':'')+(t.metros?t.metros+'m · ':'');
+  var platLabel = t.estado==='vendida'?(t.ventaPlat||t.plataforma):t.plataforma;
+  var onclick='';
+  if(clickable&&t.estado==='activa') onclick='onclick="startVenta('+t.id+')"';
+  if(clickable&&t.estado==='vendida'&&!t.enviada) onclick='onclick="marcarEnviada('+t.id+')"';
+  var delBtn = clickable ? '<button onclick="event.stopPropagation();borrarTela('+t.id+')" style="background:none;border:none;padding:6px 4px;cursor:pointer;color:var(--gris-dark);font-size:15px;flex-shrink:0" title="Borrar">🗑</button>' : '';
+  return '<div class="tela-item" '+onclick+'>'+thumbHTML(t)+
+    '<div class="tela-body"><div class="tela-name">'+t.nombre+'</div>'+
+    '<div class="tela-meta">'+sub+'<span class="plat '+platClass+'">'+platLabel+'</span></div></div>'+
+    '<div class="tela-right"><div class="tela-price">'+euro(t.estado==='vendida'?(t.precioFinal||t.pventa):t.pventa)+'</div>'+
+    (margen!==null&&t.estado!=='vendida'?'<div class="tela-margin">+'+euro(margen)+'</div>':'')+
+    '<div class="badge '+bClass+'">'+bText+'</div></div>'+delBtn+'</div>';
+}
+
+function renderTelas() {
+  var lista=S.telas.filter(function(t){
+    if(S.telaFilter==='todas') return true;
+    if(S.telaFilter==='activa') return t.estado==='activa';
+    if(S.telaFilter==='parada') return t.estado==='activa'&&t.fecha&&daysBetween(today(),t.fecha)>=30;
+    if(S.telaFilter==='vendida') return t.estado==='vendida';
+    return true;
+  });
+  var html=lista.length ? lista.map(function(t){return telaHTML(t,true);}).join('') : '<div class="empty-state">No hay telas en esta categoría</div>';
+  if(lista.some(function(t){return t.estado==='activa';})) html+='<p class="hint">Toca una tela activa para registrar la venta</p>';
+  if(lista.some(function(t){return t.estado==='vendida'&&!t.enviada;})) html+='<p class="hint" style="color:var(--rojo)">Toca las ⚠ para marcar como enviadas</p>';
+  document.getElementById('telas-list').innerHTML=html;
+}
+
+function filterTelas(f, btn) {
+  S.telaFilter=f;
+  document.querySelectorAll('.tag').forEach(function(t){t.classList.remove('active');});
+  btn.classList.add('active');
+  renderTelas();
+}
+
+function marcarEnviada(id) {
+  var t=S.telas.find(function(t){return t.id===id;}); if(!t) return;
+  if(confirm('¿Marcar "'+t.nombre+'" como enviada?')){ t.enviada=true; save(); renderTelas(); }
+}
+
+function borrarTela(id) {
+  var t=S.telas.find(function(t){return t.id===id;}); if(!t) return;
+  if(confirm('¿Borrar "'+t.nombre+'"? Esta acción no se puede deshacer.')) {
+    S.telas=S.telas.filter(function(t){return t.id!==id;}); save(); renderTelas(); renderInicio();
+  }
+}
+
+// ── NUEVA TELA ────────────────────────────────────────────────────────────────
+function initNuevaTela() {
+  S.ntTipo='Raso'; S.ntPlat='Vinted'; S.ntProducto=''; S.ntFoto='';
+  document.getElementById('nt-nombre').value='';
+  document.getElementById('nt-pventa').value='';
+  document.getElementById('nt-pcompra').value='';
+  document.getElementById('nt-metros').value='';
+  document.getElementById('nt-fecha').value=today();
+  document.getElementById('nt-margen').textContent='Margen: —';
+  document.getElementById('nt-s1').style.display='block';
+  document.getElementById('nt-s2').style.display='none';
+  document.getElementById('nt-d1').classList.add('active');
+  document.getElementById('nt-d2').classList.remove('active');
+  document.querySelectorAll('#tipo-chips .chip').forEach(function(b,i){b.classList.toggle('selected',i===0);});
+  document.querySelectorAll('#nt-plat-grid .plat-opt').forEach(function(b,i){b.classList.toggle('selected',i===0);});
+  document.querySelectorAll('#producto-chips .chip').forEach(function(b){b.classList.remove('selected');});
+  var fz=document.getElementById('foto-zone');
+  fz.innerHTML='<div class="foto-zone-icon">📷</div><div class="foto-zone-label">Toca para añadir foto<br><span style="font-size:11px;opacity:.6">Opcional</span></div>';
+  document.getElementById('foto-input').value='';
+}
+
+function handleFoto(input) {
+  var file=input.files[0]; if(!file) return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    S.ntFoto=e.target.result;
+    var fz=document.getElementById('foto-zone');
+    fz.innerHTML='<img src="'+S.ntFoto+'" style="width:100%;height:100%;object-fit:cover;position:absolute"><div class="foto-overlay">Toca para cambiar</div>';
+  };
+  reader.readAsDataURL(file);
+}
+
+function selTipo(btn, tipo) {
+  S.ntTipo=tipo;
+  document.querySelectorAll('#tipo-chips .chip').forEach(function(b){b.classList.remove('selected');});
+  btn.classList.add('selected');
+}
+
+function selPlatNT(btn, plat) {
+  S.ntPlat=plat;
+  document.querySelectorAll('#nt-plat-grid .plat-opt').forEach(function(b){b.classList.remove('selected');});
+  btn.classList.add('selected');
+}
+
+function selProducto(btn, prod) {
+  if(btn.classList.contains('selected')){ btn.classList.remove('selected'); S.ntProducto=''; return; }
+  document.querySelectorAll('#producto-chips .chip').forEach(function(b){b.classList.remove('selected');});
+  btn.classList.add('selected'); S.ntProducto=prod;
+}
+
+function updateMargen() {
+  var v=parseFloat(document.getElementById('nt-pventa').value)||0;
+  var c=parseFloat(document.getElementById('nt-pcompra').value)||0;
+  document.getElementById('nt-margen').textContent = v&&c ? 'Margen: +'+(v-c).toFixed(0)+'€ ('+Math.round((v-c)/v*100)+'%)' : 'Margen: —';
+}
+
+function ntNext() {
+  if(!document.getElementById('nt-nombre').value.trim()){ alert('Escribe el nombre de la tela'); return; }
+  document.getElementById('nt-s1').style.display='none';
+  document.getElementById('nt-s2').style.display='block';
+  document.getElementById('nt-d1').classList.remove('active');
+  document.getElementById('nt-d2').classList.add('active');
+}
+
+function ntBack() {
+  document.getElementById('nt-s2').style.display='none';
+  document.getElementById('nt-s1').style.display='block';
+  document.getElementById('nt-d2').classList.remove('active');
+  document.getElementById('nt-d1').classList.add('active');
+}
+
+function saveTela() {
+  var pventa=parseFloat(document.getElementById('nt-pventa').value)||0;
+  if(!pventa){ alert('Añade el precio de venta'); return; }
+  var t={
+    id:Date.now(), tipo:S.ntTipo,
+    nombre:document.getElementById('nt-nombre').value.trim(),
+    plataforma:S.ntPlat, pventa:pventa,
+    pcompra:parseFloat(document.getElementById('nt-pcompra').value)||0,
+    producto:S.ntProducto,
+    metros:parseFloat(document.getElementById('nt-metros').value)||null,
+    fecha:document.getElementById('nt-fecha').value||today(),
+    estado:'activa', foto:S.ntFoto
+  };
+  S.telas.push(t); save();
+  switchTab('telas','Mis telas');
+}
+
+// ── VENTA ─────────────────────────────────────────────────────────────────────
+function startVenta(id) {
+  S.currentTela=id; S.ventaPlat='Vinted';
+  var t=S.telas.find(function(t){return t.id===id;});
+  showSubpage('venta');
+  document.getElementById('v-tela-preview').innerHTML=thumbHTML(t)+'<div><div style="font-size:14px;font-weight:600;color:var(--text)">'+t.nombre+'</div><div style="font-size:12px;color:var(--gris-dark)">'+t.tipo+(t.producto?' · '+t.producto:'')+' · '+euro(t.pventa)+'</div></div>';
+  document.getElementById('v-precio').value=t.pventa;
+  ['v-nombre','v-tlf','v-localidad','v-falla'].forEach(function(id){document.getElementById(id).value='';});
+  ['v-s1','v-s2','v-s3','v-ok'].forEach(function(s,i){document.getElementById(s).style.display=i===0?'block':'none';});
+  document.querySelectorAll('#v-plat-grid .plat-opt').forEach(function(b,i){b.classList.toggle('selected',i===0);});
+  ['v-d1','v-d2','v-d3'].forEach(function(d,i){document.getElementById(d).classList.toggle('active',i===0);});
+}
+
+function selPlatV(btn, plat) {
+  S.ventaPlat=plat;
+  document.querySelectorAll('#v-plat-grid .plat-opt').forEach(function(b){b.classList.remove('selected');});
+  btn.classList.add('selected');
+}
+
+function vStep(n) {
+  ['v-s1','v-s2','v-s3','v-ok'].forEach(function(s,i){document.getElementById(s).style.display=i===n-1?'block':'none';});
+  ['v-d1','v-d2','v-d3'].forEach(function(d,i){var el=document.getElementById(d); if(el) el.classList.toggle('active',i===n-1);});
+}
+
+function saveVenta() {
+  var t=S.telas.find(function(t){return t.id===S.currentTela;}); if(!t) return;
+  var nombre=document.getElementById('v-nombre').value.trim()||'Compradora';
+  var tlf=document.getElementById('v-tlf').value.trim();
+  var localidad=document.getElementById('v-localidad').value.trim();
+  var falla=document.getElementById('v-falla').value.trim();
+  var precio=parseFloat(document.getElementById('v-precio').value)||t.pventa;
+  t.estado='vendida'; t.compradora=nombre; t.tlf=tlf; t.localidad=localidad;
+  t.falla=falla; t.ventaPlat=S.ventaPlat; t.precioFinal=precio;
+  t.fechaVenta=today(); t.enviada=false;
+  var c=S.clientas.find(function(c){return c.nombre.toLowerCase()===nombre.toLowerCase();});
+  if(c){ c.compras=(c.compras||0)+1; if(falla&&!c.falla) c.falla=falla; }
+  else S.clientas.push({id:Date.now(),nombre:nombre,falla:falla,localidad:localidad,tlf:tlf,plataforma:S.ventaPlat,compras:1,notas:''});
+  save();
+  ['v-s1','v-s2','v-s3'].forEach(function(s){document.getElementById(s).style.display='none';});
+  document.getElementById('v-ok').style.display='block';
+  document.getElementById('v-ok-msg').textContent=t.nombre+' vendida a '+nombre+(falla?' · '+falla:'')+'. Guardada en clientas.';
+}
+
+// ── CLIENTAS ──────────────────────────────────────────────────────────────────
+function renderClientas() {
+  var q=(document.getElementById('search-clientas')||{value:''}).value.toLowerCase();
+  var lista=S.clientas.filter(function(c){return !q||c.nombre.toLowerCase().includes(q)||(c.falla||'').toLowerCase().includes(q);});
+  lista.sort(function(a,b){return (b.compras||0)-(a.compras||0);});
+  if(!lista.length){
+    document.getElementById('clientas-list').innerHTML='<div class="empty-state">No hay clientas aún.<br>Se añaden automáticamente<br>al registrar una venta.</div>';
+    return;
+  }
+  document.getElementById('clientas-list').innerHTML=lista.map(function(c){
+    var platClass=c.plataforma==='Vinted'?'p-vinted':c.plataforma==='Wallapop'?'p-wallapop':'p-whatsapp';
+    return '<div class="client-item" onclick="openFicha('+c.id+')">'+
+      '<div class="avatar">'+initials(c.nombre)+'</div>'+
+      '<div class="client-body"><div class="client-name">'+c.nombre+'</div>'+
+      '<div class="client-meta">'+(c.falla||'')+(c.localidad?' · '+c.localidad:'')+(c.tlf?' · '+c.tlf:'')+'</div></div>'+
+      '<div class="client-right">'+c.compras+' compra'+(c.compras!==1?'s':'')+'<br><span class="plat '+platClass+'">'+c.plataforma+'</span></div>'+
+    '</div>';
+  }).join('');
+}
+
+function openFicha(id) {
+  var c=S.clientas.find(function(c){return c.id===id;}); if(!c) return;
+  var telasC=S.telas.filter(function(t){return t.compradora&&t.compradora.toLowerCase()===c.nombre.toLowerCase();});
+  var platClass=c.plataforma==='Vinted'?'p-vinted':c.plataforma==='Wallapop'?'p-wallapop':'p-whatsapp';
+  var html='<div class="detail-header">'+
+    '<div class="detail-avatar">'+initials(c.nombre)+'</div>'+
+    '<div><div class="detail-name">'+c.nombre+'</div><div class="detail-sub">'+(c.falla||'sin falla registrada')+'</div></div>'+
+  '</div>';
+  html+='<div class="info-row"><div class="info-label">Localidad</div><div class="info-val">'+(c.localidad||'—')+'</div></div>';
+  html+='<div class="info-row"><div class="info-label">Teléfono</div><div class="info-val">'+(c.tlf?'<a href="tel:'+c.tlf+'" style="color:var(--rosa);text-decoration:none">'+c.tlf+'</a>':'—')+'</div></div>';
+  html+='<div class="info-row"><div class="info-label">Plataforma</div><div class="info-val"><span class="plat '+platClass+'">'+c.plataforma+'</span></div></div>';
+  html+='<div class="info-row"><div class="info-label">Total compras</div><div class="info-val" style="color:var(--rosa);font-weight:600">'+c.compras+'</div></div>';
+  if(telasC.length){
+    html+='<div class="section-hd">Telas compradas</div>';
+    telasC.forEach(function(t){ html+='<div class="info-row"><div class="info-label">'+t.tipo+' · '+t.nombre+'</div><div class="info-val">'+euro(t.precioFinal||t.pventa)+'</div></div>'; });
+  }
+  html+='<div class="section-hd">Notas</div>';
+  html+='<div style="padding:0 14px 14px"><textarea class="notes-area" id="notas-ta" placeholder="Ej: le gusta el raso, talla pequeña, paga rápido...">'+( c.notas||'')+'</textarea>';
+  html+='<div style="display:flex;gap:10px"><button class="save-notes-btn" onclick="saveNotas('+c.id+')">Guardar notas</button>';
+  html+='<button onclick="borrarClienta('+c.id+')" style="background:none;border:1.5px solid var(--rojo);color:var(--rojo);border-radius:10px;padding:11px 16px;font-family:\'DM Sans\',sans-serif;font-size:14px;cursor:pointer;flex:1">Borrar clienta</button></div></div>';
+  document.getElementById('ficha-content').innerHTML=html;
+  showSubpage('ficha-clienta');
+}
+
+function saveNotas(id) {
+  var c=S.clientas.find(function(c){return c.id===id;}); if(!c) return;
+  c.notas=document.getElementById('notas-ta').value;
+  save();
+  var btn=event.target;
+  btn.textContent='✓ Guardado'; btn.style.background='var(--verde)';
+  setTimeout(function(){ btn.textContent='Guardar notas'; btn.style.background='var(--rosa)'; },1500);
+}
+
+function borrarClienta(id) {
+  var c=S.clientas.find(function(c){return c.id===id;}); if(!c) return;
+  if(confirm('¿Borrar a "'+c.nombre+'"? Se perderán sus notas y datos.')) {
+    S.clientas=S.clientas.filter(function(c){return c.id!==id;}); save(); switchTab('clientas','Clientas');
+  }
+}
+
+// ── GASTOS ────────────────────────────────────────────────────────────────────
+function initNuevoGasto() {
+  document.getElementById('ng-desc').value='';
+  document.getElementById('ng-importe').value='';
+  document.getElementById('ng-fecha').value=today();
+}
+
+function saveGasto() {
+  var desc=document.getElementById('ng-desc').value.trim();
+  var importe=parseFloat(document.getElementById('ng-importe').value)||0;
+  if(!desc){ alert('Describe el gasto'); return; }
+  if(!importe){ alert('Añade el importe'); return; }
+  S.gastos.push({id:Date.now(),desc:desc,cat:document.getElementById('ng-cat').value,importe:importe,fecha:document.getElementById('ng-fecha').value||today()});
+  save(); switchTab('gastos','Gastos');
+}
+
+function renderGastos() {
+  var mes=new Date().getMonth(), año=new Date().getFullYear();
+  var mesAnt=mes===0?11:mes-1, añoAnt=mes===0?año-1:año;
+  function totalMes(m,a){ return S.gastos.filter(function(g){ var d=new Date(g.fecha); return d.getMonth()===m&&d.getFullYear()===a; }).reduce(function(s,g){return s+(parseFloat(g.importe)||0);},0); }
+  document.getElementById('gastos-stats').innerHTML='<div class="stat-row" style="padding-bottom:10px">'+
+    '<div class="stat-card"><div class="stat-label">Este mes</div><div class="stat-val" style="color:var(--rojo)">'+euro(totalMes(mes,año))+'</div></div>'+
+    '<div class="stat-card"><div class="stat-label">Mes anterior</div><div class="stat-val" style="color:var(--gris-dark)">'+euro(totalMes(mesAnt,añoAnt))+'</div></div></div>';
+  var sorted=[].concat(S.gastos).sort(function(a,b){return new Date(b.fecha)-new Date(a.fecha);});
+  document.getElementById('gastos-list').innerHTML=sorted.map(function(g){
+    return '<div class="gasto-item"><div class="gasto-left"><div class="gasto-icon">'+g.cat.split(' ')[0]+'</div>'+
+      '<div><div class="gasto-name">'+g.desc+'</div><div class="gasto-date">'+fmtDate(g.fecha)+'</div></div></div>'+
+      '<div class="gasto-amount">−'+euro(g.importe)+'</div></div>';
+  }).join('') || '<div class="empty-state">Sin gastos registrados</div>';
+}
+
+// ── STATS ─────────────────────────────────────────────────────────────────────
+function renderStats() {
+  var vendidas=S.telas.filter(function(t){return t.estado==='vendida';});
+  var k=getKPIs(); var html='';
+  k.paradas.forEach(function(t){
+    var d=daysBetween(today(),t.fecha);
+    html+='<div class="banner amber" style="margin-top:14px"><div class="banner-dot"></div><div class="banner-body"><div class="banner-title">'+t.nombre+' lleva '+d+' días sin venderse</div><div class="banner-sub">Considera bajar el precio o cambiar las fotos</div></div></div>';
+  });
+  var nombres=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  var meses=[]; var hoy=new Date();
+  for(var i=4;i>=0;i--){
+    var d=new Date(hoy.getFullYear(),hoy.getMonth()-i,1);
+    var m=d.getMonth(), a=d.getFullYear();
+    var tot=vendidas.filter(function(t){ if(!t.fechaVenta)return false; var fd=new Date(t.fechaVenta); return fd.getMonth()===m&&fd.getFullYear()===a; }).reduce(function(s,t){return s+(parseFloat(t.precioFinal)||0);},0);
+    meses.push({n:nombres[m],v:tot});
+  }
+  var maxM=Math.max.apply(null,meses.map(function(m){return m.v;}).concat([1]));
+  html+='<div class="stats-block"><div class="chart-label">Ingresos por mes</div><div class="month-bars">';
+  meses.forEach(function(m){ var h=Math.max(Math.round(m.v/maxM*70),4); html+='<div class="month-col"><div class="month-val">'+(m.v?euro(m.v):'')+'</div><div class="month-bar" style="height:'+h+'px"></div><div class="month-name">'+m.n+'</div></div>'; });
+  html+='</div></div>';
+  var platMap={};
+  vendidas.forEach(function(t){ var p=t.ventaPlat||t.plataforma; platMap[p]=(platMap[p]||0)+1; });
+  var totV=vendidas.length||1;
+  html+='<div class="stats-block"><div class="chart-label">Ventas por plataforma</div>';
+  Object.keys(platMap).forEach(function(p){ var n=platMap[p]; var pct=Math.round(n/totV*100); var col=p==='Vinted'?'var(--azul)':p==='Wallapop'?'var(--verde)':'#1E8449'; html+='<div class="bar-row"><div class="bar-name">'+p+'</div><div class="bar-track"><div class="bar-fill" style="width:'+pct+'%;background:'+col+'"></div></div><div class="bar-val">'+pct+'%</div></div>'; });
+  if(!Object.keys(platMap).length) html+='<p style="font-size:13px;color:var(--gris-dark)">Sin ventas aún</p>';
+  html+='</div>';
+  var tiempos={};
+  vendidas.forEach(function(t){ if(!t.fecha||!t.fechaVenta)return; var d=daysBetween(t.fechaVenta,t.fecha); var k=t.tipo||t.nombre.split(' ')[0]; if(!tiempos[k])tiempos[k]={s:0,n:0}; tiempos[k].s+=d; tiempos[k].n++; });
+  var vels=Object.keys(tiempos).map(function(k){return {n:k,d:Math.round(tiempos[k].s/tiempos[k].n)};}).sort(function(a,b){return a.d-b.d;});
+  if(vels.length){ html+='<div class="stats-block"><div class="chart-label">Velocidad de venta por tipo</div>'; vels.forEach(function(v){ html+='<div class="bar-row"><div class="bar-name">'+v.n+'</div><div class="bar-val" style="width:auto;color:var(--text);font-weight:500">'+v.d+' días</div></div>'; }); html+='</div>'; }
+  var fMap={};
+  S.clientas.forEach(function(c){ if(c.falla) fMap[c.falla]=(fMap[c.falla]||0)+(c.compras||1); });
+  var fallas=Object.keys(fMap).map(function(n){return {n:n,c:fMap[n]};}).sort(function(a,b){return b.c-a.c;}).slice(0,5);
+  html+='<div class="stats-block"><div class="chart-label">Fallas que más compran</div>';
+  if(fallas.length) fallas.forEach(function(f,i){ html+='<div class="falla-row"><div class="falla-pos">'+(i+1)+'</div><div class="falla-name">'+f.n+'</div><div class="falla-count">'+f.c+' compra'+(f.c!==1?'s':'')+'</div></div>'; });
+  else html+='<p style="font-size:13px;color:var(--gris-dark)">Se irá llenando con las ventas</p>';
+  html+='</div>';
+  document.getElementById('stats-content').innerHTML=html;
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+load(); renderInicio();
+</script>
+</body>
+</html>
